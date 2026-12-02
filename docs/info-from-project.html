@@ -2,38 +2,45 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Main info from project</title> <!-- В HTML комментарии пишутся через <!-- -->
+    <title>Main info from project</title>
 
     <style>
         /* Вся страница */
         body {
-            background-color: #12151c;  /* тёмный фон страницы */
-            display: flex;              /* включаем flex: элементы выстраиваются по правилам ниже */
-            flex-direction: column;     /* элементы друг под другом, а не в ряд */
-            gap: 28px;                  /* расстояние между элементами */
-            justify-content: center;    /* центр по вертикали */
-            align-items: center;        /* центр по горизонтали */
-            min-height: 100vh;          /* минимальная высота = весь экран */
-            margin: 0;                  /* убираем стандартный отступ браузера по краям */
-            padding: 20px;
+            background-color: #12151c;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
             box-sizing: border-box;
-            font-family: sans-serif;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            overflow-x: hidden;
         }
 
-        /* Заголовок */
+        /* Заголовок с плавной анимацией появления */
         h1 {
-            color: #5b8cff;             /* яркий синий, отличается от кнопок */
-            font-size: 56px;            /* размер текста */
-            text-align: center;         /* текст по центру */
-            margin: 0;                  /* убираем стандартный отступ заголовка */
+            color: #5b8cff;
+            font-size: 56px;
+            text-align: center;
+            margin: 0;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(91, 140, 255, 0.2);
+            animation: fadeInDown 0.8s ease-out;
         }
 
         /* Контейнер для карточек-кнопок команды */
         .team-container {
             display: flex;
-            flex-wrap: wrap;            /* перенос на новую строку на узких экранах */
+            flex-wrap: wrap;
             justify-content: center;
-            gap: 20px;                  /* расстояние между карточками */
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+            animation: fadeInUp 0.9s ease-out;
         }
 
         /* Карточка-кнопка участника */
@@ -41,67 +48,191 @@
             background-color: #1a1f2b;
             color: #e6e9ef;
             border: 2px solid #2d364a;
-            border-radius: 16px;
-            width: 300px;
-            padding: 22px;
-            text-align: left;           /* текст внутри карточки выровнен по левому краю */
+            border-radius: 20px;
+            width: 320px;
+            height: 420px;
+            padding: 24px;
+            text-align: left;
             cursor: pointer;
-            transition: all 0.2s ease;  /* плавная анимация при наведении */
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            justify-content: flex-end;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-sizing: border-box;
         }
 
-        .team-btn:hover {
-            background-color: #252c3b;
-            border-color: #5b8cff;
-            transform: translateY(-4px); /* лёгкий подъём карточки вверх */
+        /* Фоновые изображения для карточек */
+        .team-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.35;
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        /* Затемняющий градиент поверх фото */
+        .team-btn::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(to top, rgba(18, 21, 28, 0.95) 20%, rgba(18, 21, 28, 0.4) 70%, transparent);
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        /* Евгений (заглушка до добавления фото) */
+        .btn-evgeny::before {
+            background-image: radial-gradient(circle at 50% 30%, rgba(91, 140, 255, 0.15), transparent 70%);
+        }
+        .btn-evgeny .placeholder-avatar {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            opacity: 0.15;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        /* Максим (img_1.png из папки static/images) */
+        .btn-maksim::before {
+            background-image: url('../static/images/img_1.png');
+        }
+
+        /* Пётр (img.png из папки static/images) */
+        .btn-petr::before {
+            background-image: url('../static/images/img.png');
+        }
+
+        /* Стили текста внутри карточек */
+        .member-info {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .member-name {
-            font-size: 26px;
-            font-weight: bold;
+            font-size: 28px;
+            font-weight: 800;
             color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .member-role {
-            font-size: 18px;
+            font-size: 16px;
             color: #5b8cff;
-            font-weight: bold;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         /* Блок со скиллами */
         .skills {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 8px;
+            gap: 6px;
+            margin-top: 6px;
+            position: relative;
+            z-index: 3;
         }
 
         .skill-tag {
-            background-color: #2c3548;
-            color: #a9b7d0;
-            font-size: 14px;
-            padding: 5px 10px;
+            background-color: rgba(44, 53, 72, 0.85);
+            backdrop-filter: blur(4px);
+            color: #e6e9ef;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
             border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* --- Эффекты при наведении --- */
+        .team-btn:hover {
+            transform: translateY(-8px);
+            border-color: #5b8cff;
+            box-shadow: 0 15px 35px rgba(91, 140, 255, 0.25);
+        }
+
+        .team-btn:hover::before {
+            opacity: 0.65;
+            transform: scale(1.05);
+        }
+
+        .btn-evgeny:hover .placeholder-avatar {
+            opacity: 0.3;
+            transform: translate(-50%, -55%) scale(1.1);
+        }
+
+        .team-btn:hover .skill-tag {
+            background-color: rgba(91, 140, 255, 0.2);
+            border-color: rgba(91, 140, 255, 0.4);
+            color: #ffffff;
         }
 
         /* Главная кнопка перехода */
         .main-btn {
             background-color: #252c3b;
             color: #e6e9ef;
-            border: none;
-            border-radius: 15px;
+            border: 2px solid transparent;
+            border-radius: 18px;
             width: 500px;
             max-width: 100%;
             height: 85px;
-            font-size: 30px;
+            font-size: 26px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background-color 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
         }
 
         .main-btn:hover {
-            background-color: #34405a;
+            background-color: #2e374a;
+            border-color: #5b8cff;
+            box-shadow: 0 8px 25px rgba(91, 140, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -113,47 +244,10 @@
     <div class="team-container">
 
         <!-- Евгений -->
-        <button class="team-btn" onclick="location.href='evgeny.html'">
-            <span class="member-name">Евгений</span>
-            <span class="member-role">Backend Developer</span>
-            <div class="skills">
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">FastAPI</span>
-                <span class="skill-tag">PostgreSQL</span>
-                <span class="skill-tag">Docker</span>
-                <span class="skill-tag">REST API</span>
-            </div>
-        </button>
+        <button class="team-btn btn-evgeny" onclick="location.href='evgeny.html'">
+            <div class="placeholder-avatar">👤</div>
 
-        <!-- Maks -->
-        <button class="team-btn" onclick="location.href='maks.html'">
-            <span class="member-name">Maks</span>
-            <span class="member-role">Frontend Developer</span>
-            <div class="skills">
-                <span class="skill-tag">HTML5</span>
-                <span class="skill-tag">CSS3 / Flexbox</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">UI/UX</span>
-                <span class="skill-tag">Responsive</span>
-            </div>
-        </button>
-
-
-        <button class="team-btn" onclick="location.href='petr.html'">
-            <span class="member-name">Пётр</span>
-            <span class="member-role">CEO &amp; Team Lead</span>
-            <div class="skills">
-                <span class="skill-tag">Machine Learning</span>
-                <span class="skill-tag">PyTorch</span>
-                <span class="skill-tag">Data Science</span>
-                <span class="skill-tag">Architecture</span>
-                <span class="skill-tag">Management</span>
-            </div>
-        </button>
-
-    </div>
-
-    <!-- Кнопка: при клике открывает страницу structure.html -->
-    <button class="main-btn" onclick="location.href='structure.html'">Continue learning info :</button>
-</body>
-</html>
+            <div class="member-info">
+                <span class="member-name">Евгений</span>
+                <span class="member-role">Backend Developer</span>
+                <div class="skills">
