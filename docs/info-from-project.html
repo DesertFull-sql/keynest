@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Main info from project</title> /* название вкладки в браузере */
+    <title>Main info from project</title> <!-- В HTML комментарии пишутся через <!-- -->
 
     <style>
         /* Вся страница */
@@ -10,45 +10,150 @@
             background-color: #12151c;  /* тёмный фон страницы */
             display: flex;              /* включаем flex: элементы выстраиваются по правилам ниже */
             flex-direction: column;     /* элементы друг под другом, а не в ряд */
-            gap: 22px;                  /* расстояние между элементами */
+            gap: 28px;                  /* расстояние между элементами */
             justify-content: center;    /* центр по вертикали */
             align-items: center;        /* центр по горизонтали */
-            height: 100vh;              /* высота body = вся высота окна браузера */
+            min-height: 100vh;          /* минимальная высота = весь экран */
             margin: 0;                  /* убираем стандартный отступ браузера по краям */
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: sans-serif;
         }
 
         /* Заголовок */
         h1 {
             color: #5b8cff;             /* яркий синий, отличается от кнопок */
-            font-size: 68px;            /* размер текста, заметно больше кнопки */
-            font-family: sans-serif;    /* шрифт без засечек, как на кнопке */
+            font-size: 56px;            /* размер текста */
             text-align: center;         /* текст по центру */
             margin: 0;                  /* убираем стандартный отступ заголовка */
         }
 
-        /* Кнопка */
-   button {
-    background-color: #252c3b;
-    color: #e6e9ef;
-    border: none;
-    border-radius: 15px;
-    width: 500px;               /* ширина кнопки */
-    height: 100px;               /* высота кнопки */
-    font-size: 34px;            /* размер текста */
-    cursor: pointer;
-}
+        /* Контейнер для карточек-кнопок команды */
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;            /* перенос на новую строку на узких экранах */
+            justify-content: center;
+            gap: 20px;                  /* расстояние между карточками */
+        }
 
-        /* Кнопка, когда мышь над ней */
-        button:hover {
-            background-color: #34405a;  /* чуть светлее обычного цвета */
+        /* Карточка-кнопка участника */
+        .team-btn {
+            background-color: #1a1f2b;
+            color: #e6e9ef;
+            border: 2px solid #2d364a;
+            border-radius: 16px;
+            width: 300px;
+            padding: 22px;
+            text-align: left;           /* текст внутри карточки выровнен по левому краю */
+            cursor: pointer;
+            transition: all 0.2s ease;  /* плавная анимация при наведении */
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .team-btn:hover {
+            background-color: #252c3b;
+            border-color: #5b8cff;
+            transform: translateY(-4px); /* лёгкий подъём карточки вверх */
+        }
+
+        .member-name {
+            font-size: 26px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .member-role {
+            font-size: 18px;
+            color: #5b8cff;
+            font-weight: bold;
+        }
+
+        /* Блок со скиллами */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .skill-tag {
+            background-color: #2c3548;
+            color: #a9b7d0;
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        /* Главная кнопка перехода */
+        .main-btn {
+            background-color: #252c3b;
+            color: #e6e9ef;
+            border: none;
+            border-radius: 15px;
+            width: 500px;
+            max-width: 100%;
+            height: 85px;
+            font-size: 30px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .main-btn:hover {
+            background-color: #34405a;
         }
     </style>
 </head>
 
 <body>
-<h1>Information about our project</h1>
+    <h1>Information about our project</h1>
 
-/* Кнопка: при клике открывает страницу structure.html (она должна лежать в той же папке) */
-<button onclick="location.href='structure.html'">Continue learning info :</button>
+    <!-- Блок с кнопками про команду -->
+    <div class="team-container">
+
+        <!-- Евгений -->
+        <button class="team-btn" onclick="location.href='evgeny.html'">
+            <span class="member-name">Евгений</span>
+            <span class="member-role">Backend Developer</span>
+            <div class="skills">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">REST API</span>
+            </div>
+        </button>
+
+        <!-- Maks -->
+        <button class="team-btn" onclick="location.href='maks.html'">
+            <span class="member-name">Maks</span>
+            <span class="member-role">Frontend Developer</span>
+            <div class="skills">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3 / Flexbox</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">UI/UX</span>
+                <span class="skill-tag">Responsive</span>
+            </div>
+        </button>
+
+
+        <button class="team-btn" onclick="location.href='petr.html'">
+            <span class="member-name">Пётр</span>
+            <span class="member-role">CEO &amp; Team Lead</span>
+            <div class="skills">
+                <span class="skill-tag">Machine Learning</span>
+                <span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">Data Science</span>
+                <span class="skill-tag">Architecture</span>
+                <span class="skill-tag">Management</span>
+            </div>
+        </button>
+
+    </div>
+
+    <!-- Кнопка: при клике открывает страницу structure.html -->
+    <button class="main-btn" onclick="location.href='structure.html'">Continue learning info :</button>
 </body>
 </html>
