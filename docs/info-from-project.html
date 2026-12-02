@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Main info from project</title>
 
     <style>
@@ -21,7 +22,7 @@
             overflow-x: hidden;
         }
 
-        /* Заголовок с плавной анимацией появления */
+        /* Заголовок */
         h1 {
             color: #5b8cff;
             font-size: 56px;
@@ -93,32 +94,32 @@
             transition: all 0.4s ease;
         }
 
-        /* Евгений (заглушка до добавления фото) */
+        /* Евгений */
         .btn-evgeny::before {
             background-image: radial-gradient(circle at 50% 30%, rgba(91, 140, 255, 0.15), transparent 70%);
         }
         .btn-evgeny .placeholder-avatar {
             position: absolute;
-            top: 25%;
+            top: 28%;
             left: 50%;
             transform: translate(-50%, -50%);
             font-size: 80px;
-            opacity: 0.15;
+            opacity: 0.2;
             z-index: 1;
             transition: all 0.4s ease;
         }
 
-        /* Максим (img_1.png из папки static/images) */
+        /* Максим */
         .btn-maksim::before {
             background-image: url('../static/images/img_1.png');
         }
 
-        /* Пётр (img.png из папки static/images) */
+        /* Пётр */
         .btn-petr::before {
             background-image: url('../static/images/img.png');
         }
 
-        /* Стили текста внутри карточек */
+        /* Текст внутри карточек */
         .member-info {
             position: relative;
             z-index: 3;
@@ -164,6 +165,16 @@
             transition: all 0.3s ease;
         }
 
+        /* Подсказка при наведении на карточку */
+        .click-hint {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #8fa3c8;
+            font-weight: 600;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
         /* --- Эффекты при наведении --- */
         .team-btn:hover {
             transform: translateY(-8px);
@@ -177,7 +188,7 @@
         }
 
         .btn-evgeny:hover .placeholder-avatar {
-            opacity: 0.3;
+            opacity: 0.35;
             transform: translate(-50%, -55%) scale(1.1);
         }
 
@@ -187,52 +198,193 @@
             color: #ffffff;
         }
 
-        /* Главная кнопка перехода */
+        .team-btn:hover .click-hint {
+            color: #5b8cff;
+            opacity: 1;
+        }
+
+        /* Главная кнопка-ссылка перехода на GitHub */
         .main-btn {
             background-color: #252c3b;
             color: #e6e9ef;
-            border: 2px solid transparent;
+            border: 2px solid #2d364a;
             border-radius: 18px;
             width: 500px;
             max-width: 100%;
             height: 85px;
             font-size: 26px;
             font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
             animation: fadeInUp 1s ease-out;
-            position: relative;
-            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .main-btn-arrow {
+            color: #5b8cff;
+            font-size: 28px;
+            transition: transform 0.3s ease;
         }
 
         .main-btn:hover {
             background-color: #2e374a;
             border-color: #5b8cff;
-            box-shadow: 0 8px 25px rgba(91, 140, 255, 0.3);
-            transform: translateY(-2px);
+            color: #ffffff;
+            box-shadow: 0 12px 30px rgba(91, 140, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .main-btn:hover .main-btn-arrow {
+            transform: translate(4px, -4px);
+        }
+
+        /* --- МОДАЛЬНОЕ ОКНО ПРОЕКТОВ --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 12, 18, 0.85);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background-color: #1a1f2b;
+            border: 2px solid #2d364a;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            color: #e6e9ef;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #8fa3c8;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+        }
+
+        .modal-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 0 0 6px 0;
+        }
+
+        .modal-subtitle {
+            font-size: 14px;
+            color: #5b8cff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 22px 0;
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .project-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #252c3b;
+            border: 1px solid #354159;
+            border-radius: 14px;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.25s ease;
+        }
+
+        .project-link:hover {
+            background-color: #2e374a;
+            border-color: #5b8cff;
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(91, 140, 255, 0.2);
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .project-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .project-url {
+            font-size: 13px;
+            color: #8fa3c8;
+        }
+
+        .project-arrow {
+            font-size: 20px;
+            color: #5b8cff;
+            font-weight: bold;
+        }
+
+        .empty-projects {
+            background-color: #252c3b;
+            border-radius: 14px;
+            padding: 24px;
+            text-align: center;
+            color: #8fa3c8;
+            font-size: 15px;
         }
 
         @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
@@ -244,10 +396,156 @@
     <div class="team-container">
 
         <!-- Евгений -->
-        <button class="team-btn btn-evgeny" onclick="location.href='evgeny.html'">
-            <div class="placeholder-avatar">👤</div>
+        <button class="team-btn btn-evgeny" onclick="openProjects('evgeny')">
+            <div class="placeholder-avatar">&#128100;</div>
 
             <div class="member-info">
-                <span class="member-name">Евгений</span>
+                <span class="member-name">&#1045;&#1074;&#1075;&#1077;&#1085;&#1080;&#1081;</span>
                 <span class="member-role">Backend Developer</span>
                 <div class="skills">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">FastAPI</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">REST API</span>
+                </div>
+                <span class="click-hint">&#1055;&#1086;&#1089;&#1084;&#1086;&#1090;&#1088;&#1077;&#1090;&#1100; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099; &rarr;</span>
+            </div>
+        </button>
+
+        <!-- Максим -->
+        <button class="team-btn btn-maksim" onclick="openProjects('maksim')">
+            <div class="member-info">
+                <span class="member-name">&#1052;&#1072;&#1082;&#1089;&#1080;&#1084;</span>
+                <span class="member-role">Frontend Developer</span>
+                <div class="skills">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3 / Flexbox</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">UI/UX</span>
+                    <span class="skill-tag">Responsive</span>
+                </div>
+                <span class="click-hint">&#1055;&#1086;&#1089;&#1084;&#1086;&#1090;&#1088;&#1077;&#1090;&#1100; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099; (2) &rarr;</span>
+            </div>
+        </button>
+
+        <!-- Пётр -->
+        <button class="team-btn btn-petr" onclick="openProjects('petr')">
+            <div class="member-info">
+                <span class="member-name">&#1055;&#1105;&#1090;&#1088;</span>
+                <span class="member-role">CEO &amp; Team Lead</span>
+                <div class="skills">
+                    <span class="skill-tag">Machine Learning</span>
+                    <span class="skill-tag">PyTorch</span>
+                    <span class="skill-tag">Data Science</span>
+                    <span class="skill-tag">Architecture</span>
+                    <span class="skill-tag">Management</span>
+                </div>
+                <span class="click-hint">&#1055;&#1086;&#1089;&#1084;&#1086;&#1090;&#1088;&#1077;&#1090;&#1100; &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099; &rarr;</span>
+            </div>
+        </button>
+
+    </div>
+
+    <!-- Кнопка-ссылка: открывает GitHub-репозиторий проекта в новой вкладке -->
+    <a class="main-btn" href="https://github.com/DesertFull-sql/keynest" target="_blank" rel="noopener noreferrer">
+        <span>Continue learning info</span>
+        <span class="main-btn-arrow">&#8599;</span>
+    </a>
+
+    <!-- Модальное окно со списком проектов -->
+    <div class="modal-overlay" id="projectsModal" onclick="closeModalOnBg(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeProjects()">&times;</button>
+            <h2 class="modal-title" id="modalName"></h2>
+            <p class="modal-subtitle" id="modalRole"></p>
+            <div class="projects-list" id="projectsList"></div>
+        </div>
+    </div>
+
+    <script>
+        const teamProjects = {
+            evgeny: {
+                name: "\u0415\u0432\u0433\u0435\u043d\u0438\u0439",
+                role: "Backend Developer",
+                projects: []
+            },
+            maksim: {
+                name: "\u041c\u0430\u043a\u0441\u0438\u043c",
+                role: "Frontend Developer",
+                projects: [
+                    {
+                        title: "Simulate Bets",
+                        url: "https://simulate-bets.onrender.com/"
+                    },
+                    {
+                        title: "Nimbus Room",
+                        url: "https://nimbus-room.ru/"
+                    }
+                ]
+            },
+            petr: {
+                name: "\u041f\u0451\u0442\u0440",
+                role: "CEO & Team Lead",
+                projects: []
+            }
+        };
+
+        const modal = document.getElementById('projectsModal');
+        const modalName = document.getElementById('modalName');
+        const modalRole = document.getElementById('modalRole');
+        const projectsList = document.getElementById('projectsList');
+
+        function openProjects(memberKey) {
+            const member = teamProjects[memberKey];
+            if (!member) return;
+
+            modalName.textContent = member.name;
+            modalRole.textContent = member.role;
+            projectsList.innerHTML = '';
+
+            if (member.projects.length === 0) {
+                projectsList.innerHTML = '<div class="empty-projects">\u0421\u0441\u044b\u043b\u043a\u0438 \u043d\u0430 \u043f\u0440\u043e\u0435\u043a\u0442\u044b \u043f\u043e\u044f\u0432\u044f\u0442\u0441\u044f \u0441\u043e\u0432\u0441\u0435\u043c \u0441\u043a\u043e\u0440\u043e...</div>';
+            } else {
+                member.projects.forEach(project => {
+                    const link = document.createElement('a');
+                    link.className = 'project-link';
+                    link.href = project.url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.innerHTML = `
+                        <div class="project-info">
+                            <span class="project-name">${project.title}</span>
+                            <span class="project-url">${project.url}</span>
+                        </div>
+                        <span class="project-arrow">&#8599;</span>
+                    `;
+                    projectsList.appendChild(link);
+                });
+            }
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+        }
+
+        function closeProjects() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        function closeModalOnBg(event) {
+            if (event.target === modal) {
+                closeProjects();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeProjects();
+            }
+        });
+    </script>
+</body>
+</html>
